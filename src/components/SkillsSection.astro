@@ -1,0 +1,68 @@
+---
+/** Section « Savoir-faire » : tableau par domaine, avec niveau de preuve et contexte. */
+import SectionHeading from "@/components/SectionHeading.astro";
+import { evidenceLabels, skillDomains, type Evidence } from "@/data/skills";
+
+const marks: Record<Evidence, string> = {
+  pratique: "■",
+  conception: "◧",
+  formation: "□",
+};
+
+const legend = Object.entries(evidenceLabels) as [Evidence, string][];
+---
+
+<section aria-labelledby="savoir-faire" class="py-20">
+  <SectionHeading
+    number="03"
+    id="savoir-faire"
+    title="Stack & savoir-faire"
+    kicker="Pas de jauge en pourcentage : chaque compétence indique où elle a été exercée, et si elle a été pratiquée, retenue en conception ou étudiée en cours."
+  />
+
+  <div class="page-grid mt-10">
+    <ul
+      class="col-span-12 mb-8 flex flex-wrap gap-x-6 gap-y-2 text-sm md:col-span-9 md:col-start-4"
+      aria-label="Légende"
+    >
+      {legend.map(([key, label]) => (
+        <li class="flex items-center gap-2">
+          <span class="font-mono text-accent" aria-hidden="true">
+            {marks[key]}
+          </span>
+          {label}
+        </li>
+      ))}
+    </ul>
+
+    <div class="col-span-12 border-t border-rule-strong">
+      {skillDomains.map((domain, index) => (
+        <section
+          aria-labelledby={`domaine-${domain.id}`}
+          class="grid grid-cols-12 gap-x-6 border-b border-rule py-6"
+        >
+          <div class="col-span-12 mb-3 md:col-span-3 md:mb-0">
+            <span class="label-mono">{String(index + 1).padStart(2, "0")}</span>
+            <h3 id={`domaine-${domain.id}`} class="mt-1 text-2xl">
+              {domain.title}
+            </h3>
+          </div>
+          <ul class="col-span-12 grid gap-x-6 gap-y-2.5 sm:grid-cols-2 md:col-span-9">
+            {domain.skills.map((skill) => (
+              <li class="flex items-baseline gap-2.5 text-sm">
+                <span class="font-mono text-accent" aria-hidden="true">
+                  {marks[skill.evidence]}
+                </span>
+                <span>
+                  {skill.name}
+                  <span class="sr-only"> — {evidenceLabels[skill.evidence]}</span>
+                  <span class="ml-1.5 font-mono text-[0.7rem] text-ink-muted">{skill.where}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</section>
