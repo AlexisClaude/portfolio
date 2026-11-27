@@ -1,0 +1,42 @@
+---
+/** Section « Parcours » : frise chronologique en monospace, puis langues. */
+import SectionHeading from "@/components/SectionHeading.astro";
+import { profile } from "@/data/profile";
+import { kindLabels, timeline } from "@/data/timeline";
+---
+
+<section aria-labelledby="parcours" class="py-20">
+  <SectionHeading
+    number="04"
+    id="parcours"
+    title="Parcours"
+    kicker="Des réseaux et télécoms vers la data science : une licence, une alternance chez Safran depuis 2024 et un stage de recherche à Montréal."
+  />
+
+  <div class="page-grid mt-10 gap-y-10">
+    <ol class="col-span-12 border-t border-rule-strong md:col-span-9 md:col-start-4">
+      {timeline.map((entry) => (
+        <li class="grid grid-cols-12 gap-x-6 gap-y-1 border-b border-rule py-5">
+          <p class="col-span-12 font-mono text-sm text-accent md:col-span-3">{entry.period}</p>
+          <div class="col-span-12 md:col-span-9">
+            <p class="label-mono">{kindLabels[entry.kind]}</p>
+            <h3 class="mt-0.5 text-2xl leading-tight">{entry.title}</h3>
+            <p class="mt-0.5 text-sm">{entry.organisation}</p>
+            <p class="mt-2 max-w-2xl text-sm text-ink-muted">{entry.detail}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    <div class="col-span-12 md:col-span-9 md:col-start-4">
+      <h3 class="label-mono font-sans">Langues</h3>
+      <ul class="mt-3 flex flex-wrap gap-x-8 gap-y-2">
+        {profile.languages.map((language) => (
+          <li class="text-sm">
+            {language.name} <span class="font-mono text-xs text-ink-muted">{language.level}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
