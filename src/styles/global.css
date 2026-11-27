@@ -162,3 +162,75 @@ html.lenis body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Récit des études de cas (Markdown) : rythme éditorial, filets, numérotation. */
+@layer components {
+  .prose-editorial {
+    max-width: 42rem;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    counter-reset: prose-section;
+  }
+
+  .prose-editorial h2 {
+    counter-increment: prose-section;
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--rule);
+    font-size: 2rem;
+    line-height: 1.15;
+  }
+
+  .prose-editorial h2::before {
+    content: counter(prose-section, decimal-leading-zero) " // ";
+    display: block;
+    margin-bottom: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+  }
+
+  .prose-editorial h2:first-child {
+    margin-top: 0;
+  }
+
+  .prose-editorial p,
+  .prose-editorial ol,
+  .prose-editorial ul {
+    margin-bottom: 1.1rem;
+  }
+
+  .prose-editorial ol {
+    list-style: decimal;
+    padding-left: 1.4rem;
+  }
+
+  .prose-editorial ul {
+    list-style: square;
+    padding-left: 1.2rem;
+  }
+
+  .prose-editorial li {
+    margin-bottom: 0.5rem;
+    padding-left: 0.25rem;
+  }
+
+  .prose-editorial li::marker {
+    font-family: var(--font-mono);
+    color: var(--accent);
+  }
+
+  .prose-editorial strong {
+    font-weight: 600;
+  }
+
+  .prose-editorial code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    padding: 0.1em 0.3em;
+    background-color: var(--stone);
+    border: 1px solid var(--rule);
+  }
+}

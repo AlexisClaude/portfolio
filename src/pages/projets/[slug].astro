@@ -1,0 +1,90 @@
+---
+/** Page d'étude de cas : fiche technique, métriques, récit en Markdown, sources. */
+import { getCollection, render } from "astro:content";
+import SpecTable, { type SpecRow } from "@/components/SpecTable.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, index) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(index + 1) % projects.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { Content } = await render(project);
+const { data } = project;
+
+const specs: readonly SpecRow[] = [
+  { label: "Contexte", value: data.context },
+  { label: "Période", value: data.period },
+  { label: "Rôle", value: data.role },
+  { label: "Statut", value: data.status },
+  { label: "Stack", value: data.stack.join(" · ") },
+];
+---
+
+<BaseLayout title={data.title} description={data.summary}>
+  <article class="pt-12 pb-10">
+    <header class="page-grid gap-y-6">
+      <nav aria-label="Fil d'Ariane" class="label-mono col-span-12">
+        <a href="/#projets" class="hover:text-accent">
+          ← Études de cas
+        </a>
+      </nav>
+      <h1 class="col-span-12 text-5xl leading-[1.02] md:col-span-10 md:text-7xl">{data.title}</h1>
+      <p class="col-span-12 max-w-3xl text-xl leading-snug text-ink-muted md:col-span-9">
+        {data.summary}
+      </p>
+    </header>
+
+    <div class="page-grid mt-12 gap-y-10">
+      <aside class="col-span-12 md:col-span-4">
+        <SpecTable rows={specs} caption="Fiche technique" />
+      </aside>
+
+      <div class="col-span-12 md:col-span-8">
+        {data.metrics.length > 0 && (
+          <dl class="mb-12 grid grid-cols-2 border-t border-rule-strong">
+            {data.metrics.map((metric) => (
+              <div class="flex flex-col-reverse border-b border-rule py-4 pr-4 odd:border-r odd:pr-6 even:pl-6">
+                <dt class="label-mono mt-1">{metric.label}</dt>
+                <dd class="font-mono text-2xl text-accent md:text-3xl">{metric.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        <div class="prose-editorial">
+          <Content />
+        </div>
+
+        <section aria-labelledby="sources-titre" class="mt-14 border-t border-rule-strong pt-4">
+          <h2 id="sources-titre" class="label-mono font-sans">
+            Sources des faits
+          </h2>
+          <ul class="mt-3 space-y-1.5 font-mono text-xs text-ink-muted">
+            {data.sources.map((source) => (
+              <li>{source}</li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </div>
+
+    {next && next.id !== project.id && (
+      <div class="page-grid mt-20">
+        <a
+          href={`/projets/${next.id}/`}
+          class="group col-span-12 border-t border-rule-strong pt-4 md:col-span-8 md:col-start-5"
+        >
+          <span class="label-mono">Étude suivante</span>
+          <span class="mt-1 block font-serif text-3xl group-hover:text-accent">
+            {next.data.title} →
+          </span>
+        </a>
+      </div>
+    )}
+  </article>
+</BaseLayout>
