@@ -1,0 +1,61 @@
+---
+/** Section « Contact » : liens directs, sans formulaire (aucune donnée collectée par le site). */
+import SectionHeading from "@/components/SectionHeading.astro";
+import { A_COMPLETER, profile } from "@/data/profile";
+
+const channels = [
+  { label: "Email", value: profile.email, href: `mailto:${profile.email}` },
+  { label: "GitHub", value: `github.com/${profile.githubHandle}`, href: profile.githubUrl },
+  {
+    label: "LinkedIn",
+    value: profile.linkedinUrl ?? `${A_COMPLETER} : URL du profil`,
+    href: profile.linkedinUrl,
+  },
+] as const;
+---
+
+<section aria-labelledby="contact" class="py-20">
+  <SectionHeading
+    number="05"
+    id="contact"
+    title="Contact"
+    kicker={`${profile.availability}. Pour un poste, un projet ou une question sur l'un de ces travaux, écrivez-moi directement.`}
+  />
+
+  <div class="page-grid mt-10 gap-y-8">
+    <ul class="col-span-12 border-t border-rule-strong md:col-span-9 md:col-start-4">
+      {channels.map((channel) => (
+        <li class="grid grid-cols-12 items-baseline gap-x-6 border-b border-rule py-5">
+          <span class="label-mono col-span-12 md:col-span-3">{channel.label}</span>
+          {channel.href ? (
+            <a
+              href={channel.href}
+              rel={channel.label === "Email" ? undefined : "me noopener"}
+              class="group col-span-12 font-serif text-3xl break-all hover:text-accent md:col-span-9 md:text-4xl"
+            >
+              {channel.value}
+              <span
+                class="ml-2 font-mono text-base text-ink-muted group-hover:text-accent"
+                aria-hidden="true"
+              >
+                ↗
+              </span>
+            </a>
+          ) : (
+            <span class="col-span-12 font-mono text-sm text-ink-muted md:col-span-9">
+              {channel.value}
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+    <p class="col-span-12 max-w-xl text-sm text-ink-muted md:col-span-6 md:col-start-4">
+      Ce site n'a pas de formulaire : votre message part de votre propre messagerie, et rien n'est
+      collecté ici. Détails dans la{" "}
+      <a class="link-underline text-ink" href="/politique-de-confidentialite/">
+        politique de confidentialité
+      </a>
+      .
+    </p>
+  </div>
+</section>
