@@ -1,0 +1,37 @@
+---
+/** En-tête : monogramme, navigation par sections numérotées, bascule de thème. */
+import ThemeToggle from "@/components/ThemeToggle.astro";
+import { profile, sections } from "@/data/profile";
+---
+
+<header class="border-b border-rule">
+  <div class="page-grid items-center gap-y-3 py-4">
+    <a
+      href="/"
+      class="col-span-6 font-serif text-2xl leading-none text-ink md:col-span-3"
+      aria-label={`${profile.name}, retour à l'accueil`}
+    >
+      {profile.name}
+    </a>
+    <nav aria-label="Navigation principale" class="col-span-12 order-3 md:order-none md:col-span-7">
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        {sections.map((section) => (
+          <li>
+            <a
+              href={`/#${section.id}`}
+              class="group inline-flex items-baseline gap-1.5 text-sm text-ink hover:text-accent"
+            >
+              <span class="font-mono text-xs text-ink-muted group-hover:text-accent">
+                {section.number}
+              </span>
+              {section.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="col-span-6 flex justify-end md:col-span-2">
+      <ThemeToggle />
+    </div>
+  </div>
+</header>

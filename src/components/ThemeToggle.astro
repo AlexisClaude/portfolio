@@ -1,0 +1,39 @@
+---
+/** Bouton de bascule clair/sombre : préférence stockée en localStorage (pas de cookie). */
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-pressed="false"
+  class="label-mono inline-flex h-9 items-center gap-2 border border-rule px-3 text-ink transition-colors hover:border-accent hover:text-accent"
+>
+  <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none">
+    <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1"></circle>
+    <path d="M7 1a6 6 0 0 1 0 12Z" fill="currentColor"></path>
+  </svg>
+  <span>Thème sombre</span>
+</button>
+
+<script>
+  /** Applique le thème courant au bouton et branche la bascule. */
+  function bindThemeToggle(): void {
+    const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+    if (!button) return;
+
+    const refresh = (): void => {
+      const isDark = document.documentElement.dataset["theme"] === "dark";
+      button.setAttribute("aria-pressed", String(isDark));
+    };
+
+    button.addEventListener("click", () => {
+      const next = document.documentElement.dataset["theme"] === "dark" ? "light" : "dark";
+      document.documentElement.dataset["theme"] = next;
+      localStorage.setItem("theme", next);
+      refresh();
+    });
+    refresh();
+  }
+
+  document.addEventListener("astro:page-load", bindThemeToggle);
+</script>

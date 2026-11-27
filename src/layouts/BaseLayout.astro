@@ -1,0 +1,66 @@
+---
+/** Gabarit commun : document HTML, thème sans flash, transitions de page, défilement fluide. */
+import "@/styles/global.css";
+import { ClientRouter } from "astro:transitions";
+import Footer from "@/components/Footer.astro";
+import Header from "@/components/Header.astro";
+import { profile } from "@/data/profile";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = `${profile.name} — ${profile.title}, ${profile.specialty} (${profile.school}).`,
+} = Astro.props;
+const pageTitle = title ? `${title} — ${profile.name}` : `${profile.name} — ${profile.title}`;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      // Applique le thème avant le premier rendu pour éviter un flash.
+      (function () {
+        const stored = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = stored ?? (prefersDark ? "dark" : "light");
+      })();
+    </script>
+    <ClientRouter />
+  </head>
+  <body class="min-h-screen bg-paper text-ink">
+    <a
+      href="#contenu"
+      class="sr-only z-50 bg-accent px-4 py-2 text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+    >
+      Aller au contenu
+    </a>
+    <Header />
+    <main id="contenu" tabindex="-1" class="outline-none">
+      <slot />
+    </main>
+    <Footer />
+
+    <script is:inline>
+      // Conserve le thème lors des navigations gérées par le routeur Astro.
+      document.addEventListener("astro:after-swap", function () {
+        const stored = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = stored ?? (prefersDark ? "dark" : "light");
+      });
+    </script>
+    <script>
+      import { initSmoothScroll } from "@/scripts/smooth-scroll";
+      initSmoothScroll();
+    </script>
+  </body>
+</html>
