@@ -25,7 +25,7 @@ export const profile: Profile = {
   specialty: "spécialité Data Science",
   school: "IMT Atlantique",
   availability: "Disponible en septembre 2027",
-  doctrine: "Pas 100 % sûr, mais 100 % vérifiable.",
+  doctrine: "Pas 100\u00a0% sûr, mais 100\u00a0% vérifiable.",
   email: "alex.claude.33@gmail.com",
   githubUrl: "https://github.com/AlexisClaude",
   githubHandle: "AlexisClaude",

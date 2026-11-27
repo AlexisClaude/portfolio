@@ -1,0 +1,37 @@
+---
+/** Tableau de spécifications façon fiche d'architecture : libellé monospace, valeur. */
+import { A_COMPLETER } from "@/data/profile";
+
+export interface SpecRow {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  rows: readonly SpecRow[];
+  caption?: string;
+}
+
+const { rows, caption } = Astro.props;
+---
+
+<table class="w-full border-collapse text-sm">
+  {caption && <caption class="label-mono pb-2 text-left">{caption}</caption>}
+  <tbody>
+    {rows.map((row) => (
+      <tr class="border-t border-rule align-baseline last:border-b">
+        <th scope="row" class="label-mono w-2/5 py-2.5 pr-4 text-left font-normal">
+          {row.label}
+        </th>
+        <td
+          class:list={[
+            "py-2.5 text-ink",
+            row.value.includes(A_COMPLETER) && "font-mono text-xs text-ink-muted",
+          ]}
+        >
+          {row.value}
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>
