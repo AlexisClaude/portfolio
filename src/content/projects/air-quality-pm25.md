@@ -32,11 +32,11 @@ Prédire la concentration de PM2.5 dans quatre villes africaines à partir de me
 
 ## Architecture
 
-Le nettoyage est encapsulé dans un transformeur scikit-learn, `AirQualityCleaner`, placé dans un `Pipeline` évalué avec `GroupKFold` par ville. La sélection de variables compare RFE et SelectKBest : sur les résultats archivés, le RMSE moyen vaut environ 27,63 avec RFE, 32,84 avec SelectKBest et 3 995 avec les 66 variables sans sélection. Huit runs MLflow comparent ensuite les grilles XGBoost ; la meilleure (`max_depth=3`, `learning_rate=0.05`) atteint un RMSE moyen d'environ 27,57.
+Le nettoyage est encapsulé dans un transformeur scikit-learn, `AirQualityCleaner`, placé dans un `Pipeline` évalué avec `GroupKFold` par ville. La sélection de variables compare RFE et SelectKBest : sur les résultats archivés, le RMSE moyen vaut environ 27,63 avec RFE, 32,84 avec SelectKBest et 3 995 avec les 66 variables sans sélection. Huit runs MLflow comparent ensuite les grilles XGBoost ; la meilleure (`max_depth=3`, `learning_rate=0.05`) atteint un RMSE moyen d'environ 27,57.
 
 ## Vérification
 
-Ces premiers scores sont légèrement optimistes : le nettoyage et la sélection étaient calculés sur les quatre villes avant le découpage en plis. C'est la fuite que l'introduction du transformeur dans le `Pipeline` corrige. Dans le registre MLflow, la version Ridge (RMSE moyen 29,26) est promue `champion` face à une régression linéaire (1 321,24). Cette victoire tient au seul pli de Kampala, ramené d'environ 5 190 à 15,55, où deux variables quasi identiques déstabilisaient la régression linéaire.
+Ces premiers scores sont légèrement optimistes : le nettoyage et la sélection étaient calculés sur les quatre villes avant le découpage en plis. C'est la fuite que l'introduction du transformeur dans le `Pipeline` corrige. Dans le registre MLflow, la version Ridge (RMSE moyen 29,26) est promue `champion` face à une régression linéaire (1 321,24). Cette victoire tient au seul pli de Kampala, ramené d'environ 5 190 à 15,55, où deux variables quasi identiques déstabilisaient la régression linéaire.
 
 ## Résultats
 

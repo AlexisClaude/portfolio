@@ -7,4 +7,4 @@ order: 1
 source: CV d'Alexis Claudé
 ---
 
-Simulation complète d'une chaîne de transmission numérique : traitement du signal binaire, modulation, simulation du bruit et codage correcteur d'erreurs.
+Simulation complète d'une chaîne de transmission numérique : traitement du signal binaire, modulation, simulation du bruit et codage correcteur d'erreurs.

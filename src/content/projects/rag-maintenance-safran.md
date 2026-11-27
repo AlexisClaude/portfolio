@@ -19,11 +19,11 @@ sources:
 
 ## Problématique
 
-La documentation de maintenance des hélicoptères est volumineuse : l'objectif est d'en simplifier l'accès grâce à un système de questions-réponses fondé sur la recherche de passages (RAG).
+La documentation de maintenance des hélicoptères est volumineuse : l'objectif est d'en simplifier l'accès grâce à un système de questions-réponses fondé sur la recherche de passages (RAG).
 
 ## Architecture
 
-Le système s'appuie sur LangChain, une base de données vectorielle MySQL et l'infrastructure AWS. Détails d'architecture : [À COMPLÉTER].
+Le système s'appuie sur LangChain, une base de données vectorielle MySQL et l'infrastructure AWS. Détails d'architecture : [À COMPLÉTER].
 
 ## Vérification et résultats
 

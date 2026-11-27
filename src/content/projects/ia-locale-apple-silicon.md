@@ -27,7 +27,7 @@ Le modèle Qwen3 Coder Next REAP 40B A3B, servi en MLX MXFP4, s'arrêtait pendan
 
 ## Diagnostic
 
-Le diagnostic a reproduit un décalage de format : la configuration du tokenizer déclarait un parseur `json_tools`, qui attend du JSON brut, alors que le modèle émet ses appels d'outils au format XML de Qwen. Un second problème de routage contournait ensuite le correctif, en rechargeant l'ancienne configuration.
+Le diagnostic a reproduit un décalage de format : la configuration du tokenizer déclarait un parseur `json_tools`, qui attend du JSON brut, alors que le modèle émet ses appels d'outils au format XML de Qwen. Un second problème de routage contournait ensuite le correctif, en rechargeant l'ancienne configuration.
 
 ## Correction et vérification
 

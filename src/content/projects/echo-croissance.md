@@ -1,10 +1,10 @@
 ---
-title: Echo — faut-il des notifications agressives ?
+title: Echo — faut-il des notifications agressives ?
 summary: Analyse de croissance d'une application de podcasts — funnel, rétention, LTV publicitaire et test randomisé — pour trancher une décision produit.
 order: 6
 context: UE Data and Digital Society — IMT Atlantique
 period: Novembre 2026
-role: "[À COMPLÉTER : contribution individuelle]"
+role: "[À COMPLÉTER : contribution individuelle]"
 status: terminé
 stack:
   - Python
@@ -24,7 +24,7 @@ sources:
 
 ## Problématique
 
-Une application de podcasts se rémunère par la publicité, à 0,009 € par impression. Des notifications plus agressives augmentent-elles la valeur d'un utilisateur, ou dégradent-elles la rétention ?
+Une application de podcasts se rémunère par la publicité, à 0,009 € par impression. Des notifications plus agressives augmentent-elles la valeur d'un utilisateur, ou dégradent-elles la rétention ?
 
 ## Architecture
 
@@ -32,4 +32,4 @@ L'analyse suit le funnel d'acquisition, la rétention par cohorte, le coût d'ac
 
 ## Vérification et résultats
 
-À 8 semaines, la différence de rétention (−0,7 point) n'est pas significative ; à 15 semaines, le gain d'impressions (+1,3 %) ne l'est pas non plus, tandis que la rétention et le temps d'écoute baissent. La LTV publicitaire à 52 semaines est estimée à environ 2,22 € pour le groupe standard contre 1,96 € pour le groupe agressif, soit un revenu projeté inférieur d'environ 3,2 k€. Recommandation : arrêter les notifications agressives.
+À 8 semaines, la différence de rétention (−0,7 point) n'est pas significative ; à 15 semaines, le gain d'impressions (+1,3 %) ne l'est pas non plus, tandis que la rétention et le temps d'écoute baissent. La LTV publicitaire à 52 semaines est estimée à environ 2,22 € pour le groupe standard contre 1,96 € pour le groupe agressif, soit un revenu projeté inférieur d'environ 3,2 k€. Recommandation : arrêter les notifications agressives.
