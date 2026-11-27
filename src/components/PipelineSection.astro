@@ -1,0 +1,37 @@
+---
+/** Section « Méthode » : le graphe interactif et sa version texte équivalente. */
+import PipelineExplorer from "@/components/PipelineExplorer";
+import SectionHeading from "@/components/SectionHeading.astro";
+import { pipelineNodes } from "@/data/pipeline";
+---
+
+<section aria-labelledby="pipeline" class="py-20">
+  <SectionHeading
+    number="02"
+    id="pipeline"
+    title="De l'entrée à la preuve vérifiable"
+    kicker="La chaîne retenue pour le projet Agents IA juridiques SSP : des étapes fixes, un vérificateur en code et une abstention explicite quand la preuve manque. Choisissez un scénario, puis une étape."
+  />
+  <div class="page-grid mt-10">
+    <div class="col-span-12">
+      <PipelineExplorer client:visible />
+      <details class="mt-8 border-t border-rule pt-4 text-sm">
+        <summary class="label-mono cursor-pointer hover:text-accent">
+          Version texte du pipeline
+        </summary>
+        <ol class="mt-4 grid gap-3 md:grid-cols-2">
+          {pipelineNodes.map((node) => (
+            <li class="border-t border-rule pt-3">
+              <span class="font-mono text-xs text-ink-muted">{node.step}</span>{" "}
+              <strong class="font-medium">{node.label}</strong> — {node.role}{" "}
+              <span class="text-ink-muted">{node.control}</span>
+            </li>
+          ))}
+        </ol>
+      </details>
+      <p class="label-mono mt-6">
+        Décisions d'équipe du 19 novembre 2026, à valider — pas un état d'implémentation.
+      </p>
+    </div>
+  </div>
+</section>
