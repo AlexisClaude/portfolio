@@ -1,0 +1,91 @@
+---
+/** Mentions légales (loi n° 2004-575 du 21 juin 2004, LCEN). */
+import LegalLayout from "@/layouts/LegalLayout.astro";
+import { A_COMPLETER, profile } from "@/data/profile";
+---
+
+<LegalLayout
+  title="Mentions légales"
+  description="Éditeur, directeur de la publication, hébergeur et propriété intellectuelle du site."
+  updated="27 novembre 2026"
+>
+  <h2>Éditeur et directeur de la publication</h2>
+  <p>
+    Ce site est édité à titre personnel et non professionnel par <strong>{profile.name}</strong>,
+    également directeur de la publication.
+  </p>
+  <p>
+    Contact&nbsp;:{" "}
+    <a class="link-underline" href={`mailto:${profile.email}`}>
+      {profile.email}
+    </a>
+  </p>
+  <p>
+    Conformément à la loi pour la confiance dans l'économie numérique, l'éditeur d'un site non
+    professionnel peut ne rendre publiques que les coordonnées de son hébergeur, après lui avoir
+    communiqué ses éléments d'identification. L'adresse postale et le numéro de téléphone de
+    l'éditeur ne sont donc pas publiés.
+  </p>
+  {/*
+    Si le site devient un support d'activité professionnelle (entreprise individuelle, freelance),
+    ajouter ici : statut (EI / micro-entreprise), numéro SIREN/SIRET, adresse professionnelle et
+    téléphone, qui deviennent alors obligatoires.
+  */}
+
+  <h2>Hébergeur</h2>
+  <p>
+    <strong>GitHub, Inc.</strong> — service GitHub Pages
+    <br />
+    88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis{" "}
+    <span class="font-mono text-xs text-ink-muted">[À VÉRIFIER]</span>
+    <br />
+    Téléphone&nbsp;:{" "}
+    <span class="font-mono text-xs text-ink-muted">{A_COMPLETER} : téléphone de l'hébergeur</span>
+    <br />
+    Site&nbsp;:{" "}
+    <a class="link-underline" href="https://github.com">
+      github.com
+    </a>
+  </p>
+
+  <h2>Propriété intellectuelle</h2>
+  <p>
+    Sauf mention contraire, les textes, la mise en page et les illustrations de ce site sont la
+    propriété de {profile.name}. Toute reproduction substantielle sans autorisation est interdite.
+    Le code source est consultable sur{" "}
+    <a class="link-underline" href={`${profile.githubUrl}/AlexisClaude.github.io`}>
+      GitHub
+    </a>
+    .
+  </p>
+  <p>
+    Les noms de marques, d'entreprises et de projets cités (Safran Helicopter Engines, IMT
+    Atlantique, CNeuroMod, Score &amp; Secure Paiement, etc.) appartiennent à leurs titulaires
+    respectifs et ne sont mentionnés qu'à titre descriptif. Aucune information confidentielle issue
+    de ces organisations n'est publiée.
+  </p>
+
+  <h2>Crédits</h2>
+  <ul>
+    <li>
+      Site construit avec{" "}
+      <a class="link-underline" href="https://astro.build">
+        Astro
+      </a>{" "}
+      (licence MIT).
+    </li>
+    <li>
+      Polices Instrument Serif, Geist et Geist Mono, sous licence SIL Open Font License 1.1,
+      auto-hébergées.
+    </li>
+  </ul>
+
+  <h2>Données personnelles</h2>
+  <p>
+    Ce site ne dépose aucun cookie et n'utilise aucun traceur. Le détail figure dans la{" "}
+    <a class="link-underline" href="/politique-de-confidentialite/">
+      politique de confidentialité
+    </a>
+    .
+  </p>
+</LegalLayout>

@@ -11,12 +11,24 @@ const year = new Date().getFullYear();
       <span class="font-serif text-xl">{profile.name}</span>
       <span class="label-mono mt-1 block">© {year} — site statique, sans cookie ni traceur</span>
     </p>
-    <ul class="col-span-12 flex flex-col gap-2 md:col-span-6 md:items-end">
-      <li>
-        <a class="link-underline" href={profile.githubUrl} rel="me">
-          GitHub
-        </a>
-      </li>
-    </ul>
+    <nav aria-label="Pied de page" class="col-span-12 md:col-span-6">
+      <ul class="flex flex-col gap-2 md:items-end">
+        <li>
+          <a class="link-underline" href="/mentions-legales/">
+            Mentions légales
+          </a>
+        </li>
+        <li>
+          <a class="link-underline" href="/politique-de-confidentialite/">
+            Politique de confidentialité
+          </a>
+        </li>
+        <li>
+          <a class="link-underline" href={profile.githubUrl} rel="me">
+            GitHub
+          </a>
+        </li>
+      </ul>
+    </nav>
   </div>
 </footer>

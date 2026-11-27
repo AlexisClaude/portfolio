@@ -1,0 +1,22 @@
+---
+/** Page introuvable. */
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Page introuvable" description="Cette page n'existe pas ou a été déplacée.">
+  <section class="page-grid gap-y-6 py-28">
+    <p class="label-mono col-span-12 md:col-span-3">Erreur 404 //</p>
+    <div class="col-span-12 md:col-span-9">
+      <h1 class="text-display">Page introuvable.</h1>
+      <p class="mt-6 max-w-xl text-ink-muted">
+        Pas de preuve, pas d'affirmation&nbsp;: cette adresse ne mène à aucune page vérifiable.
+      </p>
+      <a
+        href="/"
+        class="mt-8 inline-flex items-center gap-2 bg-accent px-5 py-3 text-sm text-on-accent hover:bg-accent-active"
+      >
+        ← Retour à l'accueil
+      </a>
+    </div>
+  </section>
+</BaseLayout>

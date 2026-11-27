@@ -1,0 +1,106 @@
+---
+/** Politique de confidentialité (RGPD, recommandations de la CNIL). */
+import LegalLayout from "@/layouts/LegalLayout.astro";
+import { profile } from "@/data/profile";
+---
+
+<LegalLayout
+  title="Politique de confidentialité"
+  description="Données traitées, finalités, durées de conservation et droits des visiteurs."
+  updated="27 novembre 2026"
+>
+  <h2>En bref</h2>
+  <p>
+    Ce site est statique. Il n'a ni formulaire, ni compte utilisateur, ni mesure d'audience, et il
+    ne dépose <strong>aucun cookie</strong>. Les polices sont servies depuis le site lui-même, sans
+    appel à un service tiers.
+  </p>
+
+  <h2>Responsable du traitement</h2>
+  <p>
+    {profile.name} —
+    <a class="link-underline" href={`mailto:${profile.email}`}>
+      {profile.email}
+    </a>
+  </p>
+
+  <h2>Journaux techniques de l'hébergeur</h2>
+  <p>
+    Le site est hébergé par GitHub, Inc. (GitHub Pages). Comme tout serveur web, GitHub enregistre
+    l'adresse IP des visiteurs à des fins de sécurité et de bon fonctionnement du service. Ce
+    traitement relève de GitHub, selon sa propre{" "}
+    <a
+      class="link-underline"
+      href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement"
+    >
+      déclaration de confidentialité
+    </a>
+    . Il implique un transfert de données vers les États-Unis, encadré par les mécanismes prévus par
+    le RGPD (Data Privacy Framework UE–États-Unis et clauses contractuelles types).
+  </p>
+  <p>L'éditeur du site n'a pas accès à ces journaux.</p>
+
+  <h2>Messages envoyés par email</h2>
+  <p>
+    Si vous m'écrivez à l'adresse indiquée sur le site, les données suivantes sont traitées&nbsp;:
+  </p>
+  <ul>
+    <li>
+      <strong>Données</strong>&nbsp;: votre nom, votre adresse email et le contenu de votre message.
+    </li>
+    <li>
+      <strong>Finalité unique</strong>&nbsp;: répondre à votre demande.
+    </li>
+    <li>
+      <strong>Base légale</strong>&nbsp;: l'intérêt légitime à répondre à une sollicitation que vous
+      avez vous-même engagée (article 6.1.f du RGPD).
+    </li>
+    <li>
+      <strong>Durée de conservation</strong>&nbsp;: 12 mois au plus après notre dernier échange, en
+      l'absence de relation professionnelle ultérieure.
+    </li>
+    <li>
+      <strong>Destinataires</strong>&nbsp;: moi seul. Aucune donnée n'est vendue, louée ni cédée. Le
+      message transite par le fournisseur de messagerie (Gmail, Google), qui peut traiter des
+      données hors de l'Union européenne.
+    </li>
+  </ul>
+
+  <h2>Cookies et stockage local</h2>
+  <p>
+    Aucun cookie n'est déposé. Le seul élément enregistré sur votre appareil est votre préférence de
+    thème (clair ou sombre), dans le <code>localStorage</code> du navigateur, si vous utilisez le
+    bouton de bascule. Cette valeur n'est jamais transmise&nbsp;; elle sert uniquement au service
+    que vous avez demandé et n'exige donc pas de consentement. Vous pouvez l'effacer à tout moment
+    depuis les réglages de votre navigateur.
+  </p>
+
+  <h2>Mesure d'audience</h2>
+  <p>Aucun outil de mesure d'audience n'est utilisé, ni Google Analytics, ni aucun autre.</p>
+  {/*
+    Si une mesure d'audience est ajoutée plus tard, choisir une solution exemptée de consentement
+    selon la CNIL (Plausible, ou Umami auto-hébergé, configurés sans cookie ni recoupement), puis
+    remplacer le paragraphe ci-dessus par :
+    « Ce site utilise [Plausible / Umami], configuré conformément aux recommandations de la CNIL
+    pour être exempté de consentement : aucun cookie, adresses IP non conservées, statistiques
+    strictement agrégées, conservées au plus 25 mois. »
+  */}
+
+  <h2>Vos droits</h2>
+  <p>
+    Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation et d'opposition
+    sur les données vous concernant. Pour l'exercer, écrivez à{" "}
+    <a class="link-underline" href={`mailto:${profile.email}`}>
+      {profile.email}
+    </a>
+    &nbsp;; une réponse vous sera apportée dans un délai d'un mois.
+  </p>
+  <p>
+    Si vous estimez que vos droits ne sont pas respectés, vous pouvez introduire une réclamation
+    auprès de la Commission nationale de l'informatique et des libertés (CNIL)&nbsp;:{" "}
+    <a class="link-underline" href="https://www.cnil.fr/fr/plaintes">
+      cnil.fr
+    </a>
+    .
+  </p>
+</LegalLayout>
